@@ -28,10 +28,7 @@ NCEPLIBS-grib_util repository is deprecated.
 
 To submit bug reports, feature requests, or other code-related issues
 including installation and usage questions, please create a [GitHub
-issue](https://github.com/NOAA-EMC/NCEPLIBS-g2/issues). For general
-NCEPLIBS inquiries, contact [Edward
-Hartnett](mailto:edward.hartnett@noaa.gov) (secondary point of contact
-[Alex Richert](mailto:alexander.richert@noaa.gov)).
+issue](https://github.com/NOAA-EMC/NCEPLIBS-g2/issues). For general NCEPLIBS inquiries, contact [Hang Lei](mailto:hang.lei@noaa.gov) or [Alex Richert](mailto:alexander.richert@noaa.gov). For issues and pull requests in other repositories (e.g., ufs-weather-model) requiring NCEPLIBS team attention, please tag '@NOAA-EMC/nceplibs'.
 
 ## The Utilities
 
@@ -62,8 +59,7 @@ Harry Glahn, Kyle Gerheiser, Stephen Gilbert, Brent Gordon, Edward
 Hartnett, Mark Iredell, Hang Lei, Alyson Stahl, Boi Vuong, and other
 NOAA scientists and developers.
 
-Code Manager: [Hang Lei](mailto:hang.lei@noaa.gov), [Edward
-Hartnett](mailto:edward.hartnett@noaa.gov)
+Code Manager: [Hang Lei](mailto:hang.lei@noaa.gov)
 
 ## Prerequisites
 
