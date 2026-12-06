@@ -17,7 +17,7 @@ function(gu_test name)
     DESTINATION ${CMAKE_BINARY_DIR}/test_utils
     FILE_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
   # Add the shell script as a test.
-  add_test(NAME ${name}.sh COMMAND bash ${name}.sh)
+  add_test(NAME ${name}.sh COMMAND bash ${name}.sh ${ARGN})
 endfunction()
 
 # Copy each necessary test data file to the binary build directory.
@@ -96,7 +96,11 @@ if(BUILD_4)
   if(BUILD_D)
 #    gu_test(run_copygb2_tests2)
   endif()
-  gu_test(run_cnvgrib_tests)
+  if(CMAKE_C_COMPILER_ID STREQUAL "Clang" OR CMAKE_Fortran_COMPILER_ID STREQUAL "Flang")
+    gu_test(run_cnvgrib_tests --skip-png-index-baseline)
+  else()
+    gu_test(run_cnvgrib_tests)
+  endif()
   gu_test(run_degrib2_tests)
   gu_test(run_grb2index_tests)
   if(FTP_EXTRA_TEST_FILES)

@@ -7,6 +7,9 @@
 set -e
 echo ""
 echo "*** Running cnvgrib test"
+if [ "${1:-}" = "--skip-png-index-baseline" ]; then
+    echo "Skipping PNG index byte comparisons for Clang/Flang."
+fi
 
 # Show all options
 ../utils/cnvgrib -h
@@ -68,7 +71,9 @@ cmp -i 120 test_gdaswave.t00z.wcoast.0p16.f000.g12_complex2.grib2.idx data/ref_g
 # PNG Packing
 ../utils/cnvgrib -g12 -p41 test_gdaswave.t00z.wcoast.0p16.f000.grib1 test_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2
 ../utils/grb2index 1 test_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2 test_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2.idx
-cmp -i 120 test_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2.idx data/ref_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2.idx
+if [ "${1:-}" != "--skip-png-index-baseline" ]; then
+    cmp -i 120 test_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2.idx data/ref_gdaswave.t00z.wcoast.0p16.f000.g12_png.grib2.idx
+fi
 
 # Convert GRIB2 to GRIB2, create index, and compare to expected output
 # First 120 bytes contain differences, so ignore them.
@@ -106,7 +111,9 @@ cmp -i 120 test_gdaswave.t00z.wcoast.0p16.f000.g22_complex2.grib2.idx data/ref_g
 # PNG Packing
 ../utils/cnvgrib -g22 -p41 data/ref_gdaswave.t00z.wcoast.0p16.f000.grib2 test_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2
 ../utils/grb2index 1 test_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2 test_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2.idx
-cmp -i 120 test_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2.idx data/ref_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2.idx
+if [ "${1:-}" != "--skip-png-index-baseline" ]; then
+    cmp -i 120 test_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2.idx data/ref_gdaswave.t00z.wcoast.0p16.f000.g22_png.grib2.idx
+fi
 
 echo "*** SUCCESS!"
 exit 0

@@ -110,9 +110,9 @@ subroutine g2_write_index_headers(lugi, nlen, nnum, idxver, filename)
   character, intent(in) :: filename*(*)
 
   character cd8*8, ct10*10, hostname*15
-#if defined(__GFORTRAN__) || defined(__NVCOMPILER)
+#if defined(__GFORTRAN__) || defined(__NVCOMPILER) || defined(__FLANG)
   integer istat
-#ifdef __NVCOMPILER
+#if defined(__NVCOMPILER) || defined(__FLANG)
   integer hostnm
 #endif
 #else
@@ -132,7 +132,7 @@ subroutine g2_write_index_headers(lugi, nlen, nnum, idxver, filename)
   chead(1)(33:40) = ct10(1:2) // ':' // ct10(3:4) // ':' // ct10(5:6)
   chead(1)(42:47) = 'GB2IX1'
   chead(1)(49:54) = '      '
-#if defined(__GFORTRAN__) || defined(__NVCOMPILER)
+#if defined(__GFORTRAN__) || defined(__NVCOMPILER) || defined(__FLANG)
   istat = hostnm(hostname)
   if (istat .eq. 0) then
      chead(1)(56:70) = '0000'
