@@ -263,6 +263,9 @@ subroutine frmt(cval, ival, iscal)
   real :: rval
   integer :: newscal
   character(len = 7) :: cformat
+#ifdef __NVCOMPILER
+  character(len = 11) :: formatted
+#endif
 
   if  (iscal .eq. 0) then
      write(cval, '(I0)') ival
@@ -273,7 +276,22 @@ subroutine frmt(cval, ival, iscal)
         write(cval, '(1X,I0)') nint(rval)
      else
         write(cformat, fmt = '("(f0.",I1,")")') iabs(iscal)
+#ifdef __NVCOMPILER
+        ! Match the established level format when F0 emits a leading zero.
+        write(formatted, fmt = cformat) rval
+        if (formatted(1:2) == '0.') then
+           formatted = formatted(2:)
+        elseif (formatted(1:3) == '-0.') then
+           formatted = '-' // formatted(3:)
+        endif
+        if (len_trim(formatted) > len(cval)) then
+           cval = repeat('*', len(cval))
+        else
+           cval = formatted
+        endif
+#else
         write(cval, fmt = cformat) rval
+#endif
      endif
   endif
 
