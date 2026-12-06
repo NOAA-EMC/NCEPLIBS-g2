@@ -83,8 +83,18 @@ jobs:
         cd build
         cmake -DUSE_G2C_API=ON -DG2C_COMPARE=ON -DBUILD_UTILS=ON -DUSE_AEC=ON -DFTP_LARGE_TEST_FILES=ON -DCMAKE_Fortran_FLAGS="-g -fprofile-abs-path -fprofile-arcs -ftest-coverage -O0" -DCMAKE_C_FLAGS="-g -fprofile-abs-path -fprofile-arcs -ftest-coverage -O0" -DFTP_TEST_FILES=ON -DTEST_FILE_DIR=/root/data ..
         make -j2 VERBOSE=1
-        ctest --verbose --output-on-failure --rerun-failed
+        ctest --verbose --output-on-failure --no-tests=error
         gcovr --root .. -v  --html-details --exclude ../tests --exclude CMakeFiles --print-summary -o test-coverage.html &> /dev/null
+        cd ..
+        gcovr --root . --xml-pretty --exclude tests --exclude build/CMakeFiles -o coverage.xml build
+
+    - name: Save coverage report
+      if: matrix.config == 'code coverage'
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: coverage-report
+        path: g2/coverage.xml
+        if-no-files-found: error
 
     - name: cache-data
       if: steps.cache-data.outputs.cache-hit != 'true'
@@ -100,3 +110,10 @@ jobs:
         path: |
           g2/build/*.html
           g2/build/*.css
+
+  validate-coverage:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    needs: developer
+    uses: NOAA-EMC/ci-validate-pr/.github/workflows/validate-coverage.yaml@develop
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
