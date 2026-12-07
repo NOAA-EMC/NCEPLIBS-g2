@@ -29,6 +29,9 @@ check_png_roundtrip() {
         }
     ' "$png_file.inventory"
 
+    grep 'DRS TEMPLATE 5\.' "$png_file.inventory" > "$png_file.drs"
+    diff -w "$png_file.drs" data/ref_gdaswave.png_drs.txt
+
     rm -f "$png_file.simple.grib2"
     ../utils/cnvgrib -g22 -p0 "$png_file" "$png_file.simple.grib2"
     cmp "$png_file.simple.grib2" "$simple_file"
