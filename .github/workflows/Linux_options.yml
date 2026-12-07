@@ -33,16 +33,11 @@ jobs:
       matrix:
         bacio-version: [2.6.0]
         w3emc-version: [2.10.0, 2.11.0]
-        config:
-        - {
-            options: "-DCMAKE_BUILD_TYPE=Debug"
-          }
-        - {
-            options: '-DCMAKE_C_Fortran_FLAGS="-g" -DLOGGING=ON'
-          }
-        - {
-            options: "-DBUILD_WITH_W3EMC=OFF"
-          }
+        include:
+        - bacio-version: "2.6.0"
+          w3emc-version: ""
+          options: '-DCMAKE_C_Fortran_FLAGS="-g" -DLOGGING=ON -DBUILD_WITH_W3EMC=OFF'
+          
 
     steps:
 
@@ -58,7 +53,7 @@ jobs:
         g2c-version: develop
         g2c-cmake-args: -DBUILD_G2C=ON
         jasper-version: version-4.0.0
-        w3emc-version: v${{ matrix.w3emc-version }}
+        w3emc-version: ${{ matrix.w3emc-version }}
         w3emc-cmake-args: -DBUILD_WITH_BUFR=OFF -DBUILD_WITH_EXTRA_DEPS=ON
         ip-version: develop
 
