@@ -146,6 +146,5 @@ endif()
 
 # Determine whether or not to generate documentation.
 if(ENABLE_DOCS)
-  find_package(Doxygen REQUIRED)
+  add_subdirectory(docs)
 endif()
-add_subdirectory(docs)  
