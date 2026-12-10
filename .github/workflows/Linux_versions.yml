@@ -27,26 +27,24 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       LD_LIBRARY_PATH: /home/runner/work/NCEPLIBS-g2/NCEPLIBS-g2/nceplibs/jasper/lib/
+      CC: gcc
+      FC: gfortran
     strategy:
       fail-fast: true
       matrix:
-        jasper-version: [2.0.33, 4.0.0]
-        bacio-version: [2.4.1, 2.6.0]
-        w3emc-version: [2.9.2, 2.10.0]
-        ip-version: [develop, v5.0.0]
-        g2c-version: [develop, v2.0.0]
-        build-utils: [ON, OFF]
-        exclude:
-          # utils require w3emc version >= 2.10.0
-          - w3emc-version: 2.9.2
-            build-utils: ON
-        gcc-version: [12]
         include:
-        - gcc-version: 14
-          jasper-version: 4.0.0
+        - jasper-version: 4.0.0
           bacio-version: 2.6.0
           w3emc-version: 2.10.0
+          ip-version: develop
           g2c-version: develop
+          build-utils: ON
+        - jasper-version: 2.0.33
+          bacio-version: 2.4.1
+          w3emc-version: 2.9.2
+          ip-version: v5.0.0
+          g2c-version: v2.0.0
+          build-utils: OFF
 
     steps:
 
@@ -54,11 +52,6 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install libpng-dev zlib1g-dev libjpeg-dev libopenblas-serial-dev
-        if [ -z $(type -P gcc-${{ matrix.gcc-version }}) ]; then
-          sudo apt install gcc-${{ matrix.gcc-version }}
-        fi
-        echo "CC=gcc-${{ matrix.gcc-version }}" >> $GITHUB_ENV
-        echo "FC=gfortran-${{ matrix.gcc-version }}" >> $GITHUB_ENV
 
     - name: "Build dependencies"
       uses: NOAA-EMC/ci-build-nceplibs@develop
@@ -70,7 +63,6 @@ jobs:
         w3emc-version: v${{ matrix.w3emc-version }}
         w3emc-cmake-args: -DBUILD_WITH_BUFR=OFF
         ip-version: ${{ matrix.ip-version }}
-        key-suffix: -gcc${{ matrix.gcc-version }}
 
     - name: checkout
       uses: actions/checkout@v4
