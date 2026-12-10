@@ -85,7 +85,7 @@ jobs:
         make -j2 VERBOSE=1
         ctest --verbose --output-on-failure --no-tests=error
         cd ..
-        gcovr --root . -v  --html-details --exclude tests --exclude build/CMakeFiles --print-summary --html-details test-coverage.html --xml coverage.xml
+        gcovr --root . -v  --html-details --exclude tests --exclude test_utils --exclude build/CMakeFiles --print-summary --html-details test-coverage.html --xml coverage.xml
 
     - name: Save coverage report
       if: matrix.config == 'code coverage'
