@@ -169,7 +169,7 @@ $(function(){initNavTree('grbindex_8f_source.html','',''); });
 <div class="foldopen" id="foldopen00103" data-start="" data-end="">
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="grbindex_8f.html#a06f74aff6164fd011d593112b335eff9">  103</a></span>      <span class="keyword">SUBROUTINE </span><a class="code hl_function" href="grbindex_8f.html#a06f74aff6164fd011d593112b335eff9">wrgi1h</a>(LUGI,NLEN,NNUM,CGB)</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      <span class="keywordtype">CHARACTER</span> CGB*(*)</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>#ifdef __GFORTRAN__</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>#if defined(__GFORTRAN__) || defined(__NVCOMPILER) || defined(__FLANG)</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      <span class="keywordtype">CHARACTER</span> CD8*8,CT10*10,HOSTNAME*15</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>      <span class="keywordtype">INTEGER</span> ISTAT</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>#else</div>
@@ -190,7 +190,7 @@ $(function(){initNavTree('grbindex_8f_source.html','',''); });
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>      chead(1)(33:40)=ct10(1:2)//<span class="stringliteral">&#39;:&#39;</span>//ct10(3:4)//<span class="stringliteral">&#39;:&#39;</span>//ct10(5:6)</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>      chead(1)(42:47)=<span class="stringliteral">&#39;GB1IX1&#39;</span></div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>      chead(1)(49:54)=cgb(ncgb2:ncgb1-2)</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#ifdef __GFORTRAN__</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#if defined(__GFORTRAN__) || defined(__NVCOMPILER) || defined(__FLANG)</span></div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="preprocessor"></span>      istat=hostnm(hostname)</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>      <span class="keywordflow">IF</span>(istat.eq.0) <span class="keywordflow">THEN</span></div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        chead(1)(56:70)=<span class="stringliteral">&#39;0000&#39;</span></div>
