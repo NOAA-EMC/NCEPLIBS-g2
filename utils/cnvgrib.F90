@@ -31,6 +31,10 @@
 !> @author Stephen Gilbert @date 2003-06-06
 program cnvgrib
 
+#ifdef __FLANG
+  use, intrinsic :: ieee_exceptions, only: ieee_inexact, ieee_set_flag
+#endif
+
   integer :: inver = 0, outver = 0, ipack = -1
   character(len = 500) :: gfilein, gfileout, copt
   character(len = 2) :: master_table_ver, curmastertab_ver
@@ -252,6 +256,10 @@ program cnvgrib
   CALL BACLOSE(ifl1, IOS)
   CALL BACLOSE(ifl2, IOS)
 
+#ifdef __FLANG
+  ! Decimal scaling can set the inexact flag during normal conversions.
+  call ieee_set_flag(ieee_inexact, .false.)
+#endif
   stop
 end program cnvgrib
 
