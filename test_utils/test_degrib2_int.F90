@@ -30,6 +30,7 @@ program test_degrib2_int
   integer :: s1_3(13) = (/ 7, 0, 2, 1, 1, 2022, 11, 17, 0, 0, 0, 0, 1 /)
   integer :: s1_4(13) = (/ 7, 0, 0, 1, 1, 2022, 11, 1, 12, 0, 0, 0, 1 /)
   character(len = 40) :: la
+  character(len = 10) :: formatted_level
   character(len = 100) :: ta
   integer :: NUM_TN, t
   parameter(NUM_TN = 8)
@@ -42,6 +43,19 @@ program test_degrib2_int
   integer :: i
 
   print *, 'Testing degrib2 level and date/time descriptions.'
+
+  call frmt(formatted_level, 1, 1)
+  if (trim(formatted_level) .ne. '.1') stop 1
+  call frmt(formatted_level, -1, 1)
+  if (trim(formatted_level) .ne. '-.1') stop 1
+  call frmt(formatted_level, 1, 9)
+  if (trim(formatted_level) .ne. '.000000001') stop 1
+  call frmt(formatted_level, -1, 8)
+  if (trim(formatted_level) .ne. '-.00000001') stop 1
+  call frmt(formatted_level, 12, 1)
+  if (trim(formatted_level) .ne. '1.2') stop 1
+  call frmt(formatted_level, 0, 1)
+  if (trim(formatted_level) .ne. ' 0') stop 1
 
   do i = 1, MAX_PT
      pt(i) = 0

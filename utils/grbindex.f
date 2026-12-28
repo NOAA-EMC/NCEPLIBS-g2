@@ -102,7 +102,7 @@
 !> @author Iredell @date 93-11-22
       SUBROUTINE WRGI1H(LUGI,NLEN,NNUM,CGB)
       CHARACTER CGB*(*)
-#ifdef __GFORTRAN__
+#if defined(__GFORTRAN__) || defined(__NVCOMPILER) || defined(__FLANG)
       CHARACTER CD8*8,CT10*10,HOSTNAME*15
       INTEGER ISTAT
 #else
@@ -123,7 +123,7 @@
       CHEAD(1)(33:40)=CT10(1:2)//':'//CT10(3:4)//':'//CT10(5:6)
       CHEAD(1)(42:47)='GB1IX1'
       CHEAD(1)(49:54)=CGB(NCGB2:NCGB1-2)
-#ifdef __GFORTRAN__
+#if defined(__GFORTRAN__) || defined(__NVCOMPILER) || defined(__FLANG)
       ISTAT=HOSTNM(HOSTNAME)
       IF(ISTAT.eq.0) THEN
         CHEAD(1)(56:70)='0000'

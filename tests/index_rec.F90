@@ -271,7 +271,7 @@ contains
   ! Parse buffer with index file contents into index information.
   subroutine parse_cbuf(cbuf, idx)
     implicit none
-    character(len=1), pointer, dimension(:), intent(in) :: cbuf(:)
+    character(len=1), dimension(:), intent(in) :: cbuf
     type (index_rec_data), intent(out) :: idx
 
     ! Break out the index record into component values.

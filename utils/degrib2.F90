@@ -177,7 +177,7 @@ program degrib2
         write(6, '(A,I0,A,I0)')'  Num. of Data Points =  ', &
              gfld%ndpts, '   Num. of Data Undefined = ', gfld%ndpts-numpts
         !print *, trim(pabbrev), fldmin, sum / numpts, fldmax
-        write(6, fmt = '( "( PARM= ",A," ) : ", " MIN=",f25.8," AVE=",f25.8, " MAX=",f25.8)') &
+        write(6, fmt = '(RN,"( PARM= ",A," ) : ", " MIN=",f25.8," AVE=",f25.8, " MAX=",f25.8)') &
              trim(pabbrev), fldmin, sum / numpts, fldmax
 
         ! Free memory allocated to hold field.

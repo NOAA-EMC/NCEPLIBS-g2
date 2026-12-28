@@ -33,16 +33,7 @@ jobs:
       matrix:
         bacio-version: [2.6.0]
         w3emc-version: [2.11.0]
-        config:
-        - {
-            options: "-DCMAKE_BUILD_TYPE=Debug"
-          }
-        - {
-            options: "-DBUILD_WITH_W3EMC=OFF"
-          }
-        - {
-            options: "-DBUILD_WITH_W3EMC=OFF -DCMAKE_BUILD_TYPE=Debug"
-          }
+        options: ["", "-DBUILD_WITH_W3EMC=OFF -DCMAKE_BUILD_TYPE=Debug"]
 
     steps:
 
