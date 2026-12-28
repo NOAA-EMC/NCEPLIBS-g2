@@ -56,7 +56,7 @@ jobs:
     - name: "Build dependencies"
       uses: NOAA-EMC/ci-build-nceplibs@develop
       with:
-        bacio-version: v${{ matrix.bacio-version }}
+        bacio-version:  2.4.1 #v${{ matrix.bacio-version }}
         jasper-version: version-${{ matrix.jasper-version }}
         g2c-version: ${{ matrix.g2c-version }}
         g2c-cmake-args: -DENABLE_SHARED=ON
